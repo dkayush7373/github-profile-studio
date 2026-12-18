@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Profile Studio — README &amp; Badge Generator</title>
+  <meta name="description" content="Create a polished GitHub profile README with tech stack badges, social links, and live stats cards. Zero signup, free, and open source." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <path d="M12 2L14.8 8.2L21.5 8.8L16.5 13.3L18 19.9L12 16.5L6 19.9L7.5 13.3L2.5 8.8L9.2 8.2L12 2Z" />
+        </svg>
+      </div>
+      <div>
+        <h1>GitHub Profile Studio</h1>
+        <p class="subtitle">Visual README &amp; badge builder</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="preset-group" role="group" aria-label="Starter templates">
+        <button class="btn btn-ghost" data-preset="student" title="Load student developer preset">Student</button>
+        <button class="btn btn-ghost" data-preset="fullstack" title="Load full-stack developer preset">Full-Stack</button>
+        <button class="btn btn-ghost" data-preset="minimal" title="Load minimalist preset">Minimal</button>
+      </div>
+      <button id="btn-reset" class="btn btn-ghost" title="Reset fields">Reset</button>
+      <button id="btn-copy" class="btn btn-primary" title="Copy Markdown (Ctrl+Enter)">Copy Markdown</button>
+      <button id="btn-download" class="btn btn-accent" title="Download README.md">Download</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Editor Panel -->
+    <aside class="editor-panel" aria-label="Profile configuration">
+      <section class="card">
+        <div class="card-header">
+          <h2>1. Profile Header</h2>
+        </div>
+        <div class="form-grid">
+          <label class="field">
+            <span>Display Name</span>
+            <input type="text" id="name" placeholder="e.g. Nikhil Sk" />
+          </label>
+          <label class="field">
+            <span>GitHub Username</span>
+            <input type="text" id="username" placeholder="e.g. dkayush7373" />
+          </label>
+          <label class="field full">
+            <span>Headline / Tagline</span>
+            <input type="text" id="tagline" placeholder="e.g. Information Science Student | Aspiring Software Engineer" />
+          </label>
+          <label class="field full">
+            <span>Short Bio</span>
+            <textarea id="bio" rows="2" placeholder="A concise intro about what you build and learn..."></textarea>
+          </label>
+          <label class="field">
+            <span>Location</span>
+            <input type="text" id="location" placeholder="e.g. India" />
+          </label>
+          <label class="field">
+            <span>Portfolio / Website</span>
+            <input type="url" id="website" placeholder="https://example.com" />
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>2. About Highlights</h2>
+        </div>
+        <div class="form-grid">
+          <label class="field full">
+            <span>🔭 Currently working on</span>
+            <input type="text" id="workingOn" placeholder="Open-source tools & web apps" />
+          </label>
+          <label class="field full">
+            <span>🌱 Currently learning</span>
+            <input type="text" id="learning" placeholder="System design, TypeScript, Cloud" />
+          </label>
+          <label class="field full">
+            <span>💬 Ask me about</span>
+            <input type="text" id="askMe" placeholder="Python, JavaScript, Git, DSA" />
+          </label>
+          <label class="field full">
+            <span>⚡ Fun fact</span>
+            <input type="text" id="funFact" placeholder="I debug faster with good coffee." />
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header row-between">
+          <h2>3. Tech Stack Badges</h2>
+          <select id="badgeStyle" aria-label="Badge style" class="mini-select">
+            <option value="for-the-badge">for-the-badge</option>
+            <option value="flat-square">flat-square</option>
+            <option value="flat">flat</option>
+            <option value="plastic">plastic</option>
+          </select>
+        </div>
+
+        <div class="badge-toolbar">
+          <input type="search" id="techSearch" placeholder="Search skills (e.g. Python, React, Docker)..." />
+          <span id="selectedCount" class="count-pill">0 selected</span>
+        </div>
+
+        <div id="techPicker" class="tech-picker" aria-label="Select technologies"></div>
+
+        <details class="custom-badge-box">
+          <summary>+ Add a custom badge</summary>
+          <div class="custom-badge-grid">
+            <input type="text" id="customLabel" placeholder="Label (e.g. FastAPI)" />
+            <input type="text" id="customLogo" placeholder="SimpleIcons slug (optional)" />
+            <input type="color" id="customColor" value="#2563eb" title="Badge color" />
+            <button type="button" id="btn-add-custom" class="btn btn-secondary">Add</button>
+          </div>
+          <p class="helper">Tip: Find icon slugs at simpleicons.org (e.g. <code>fastapi</code>, <code>nextjs</code>, <code>vite</code>).</p>
+        </details>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>4. Social Links</h2>
+        </div>
+        <div class="form-grid" id="socialInputs"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header row-between">
+          <h2>5. GitHub Stats &amp; Widgets</h2>
+          <select id="statsTheme" aria-label="Stats card theme" class="mini-select">
+            <option value="tokyonight">Tokyo Night</option>
+            <option value="github_dark">GitHub Dark</option>
+            <option value="radical">Radical</option>
+            <option value="dracula">Dracula</option>
+            <option value="gruvbox">Gruvbox</option>
+            <option value="onedark">One Dark</option>
+            <option value="merko">Merko</option>
+            <option value="default">Light Default</option>
+          </select>
+        </div>
+
+        <div class="toggle-list">
+          <label class="toggle">
+            <input type="checkbox" id="showViews" />
+            <span>Profile views counter</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="showStats" />
+            <span>GitHub Stats card</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="showTopLangs" />
+            <span>Top Languages card</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="showStreak" />
+            <span>Contribution Streak card</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="hideBorder" />
+            <span>Hide card borders</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="alignCenter" />
+            <span>Center header &amp; badges</span>
+          </label>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Right Preview & Markdown Panel -->
+    <section class="output-panel" aria-label="Live preview and markdown output">
+      <div class="output-toolbar">
+        <div class="tabs" role="tablist">
+          <button class="tab active" role="tab" aria-selected="true" data-tab="preview">Live Preview</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="markdown">Raw Markdown</button>
+        </div>
+        <div class="output-meta">
+          <span id="charCount">0 chars</span>
+          <a id="repoLink" href="https://github.com/dkayush7373/github-profile-studio" target="_blank" rel="noopener noreferrer" class="star-link" title="Open repository on GitHub">
+            ★ GitHub Repo
+          </a>
+        </div>
+      </div>
+
+      <div id="tab-preview" class="tab-pane active">
+        <div class="github-frame">
+          <div class="github-frame-bar">
+            <span class="dot"></span>
+            <span id="previewFileLabel">username/README.md</span>
+          </div>
+          <article id="previewContent" class="markdown-body"></article>
+        </div>
+      </div>
+
+      <div id="tab-markdown" class="tab-pane">
+        <textarea id="markdownOutput" class="code-output" readonly spellcheck="false" aria-label="Generated Markdown"></textarea>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
